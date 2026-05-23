@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ألف مبروك النجاح والتفوق</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 500px;
+            padding: 20px;
+        }
+
+        /* شاشة البداية */
+        .intro-screen {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(2, 132, 199, 0.15);
+            backdrop-filter: blur(5px);
+            transition: all 0.8s ease;
+        }
+
+        .intro-screen h1 {
+            color: #0369a1;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .main-btn {
+            background-color: #0284c7;
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(2, 132, 199, 0.3);
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .main-btn:hover {
+            background-color: #0369a1;
+            transform: scale(1.05);
+        }
+
+        /* كارت المعايدة */
+        .card-screen {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            position: relative;
+            animation: fadeIn 1.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-decor {
+            font-size: 60px;
+            margin-bottom: 10px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .card-screen h2 {
+            color: #0369a1;
+            font-size: 26px;
+            margin-bottom: 15px;
+        }
+
+        .success-letter {
+            color: #334155;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            white-space: pre-line;
+        }
+
+        /* العناصر المتطايرة */
+        .celebration-item {
+            position: absolute;
+            bottom: -50px;
+            z-index: 1;
+            animation: floatUp 5s linear infinite;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        audio {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="success-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <div class="intro-screen" id="intro-screen">
+            <div style="font-size: 60px; margin-bottom: 15px;">🎓🎉</div>
+            <h1>ألف مبروك النجاح.. في مفاجأة مستنياكي جوة بمناسبة النتيجة!</h1>
+            <button class="main-btn" onclick="startCelebration()">اضغطي هنا لرؤية التهنئة ✨</button>
+        </div>
+
+        <div class="card-screen" id="card-screen">
+            <div class="card-decor">📜✨</div>
+            <h2>ألف مبروك النجاح والتفوق! 🎉</h2>
+            <p class="success-letter">
+                ما شاء الله، ألف مبروك النجاح المستحق! 
+                تعبتي وسهرتي طول الترم، والنهاردة ربنا جازاكي خير على تعبك وفرحتينا كلنا بيكي.
+                
+                دايماً في تقدم وتفوق ومن نجاح لنجاح أكبر إن شاء الله، وعقبال الشهادة الكبيرة وتفرحي عيلتك دايماً برأس مرفوعة. 
+                
+                أتمنالك مستقبل باهر وكله توفيق ونجاح مستمر! 🎓👏
+            </p>
+            <div style="font-size: 13px; color: #64748b;">صُنع خصيصاً للاحتفال بنجاحكِ الباهر ✨</div>
+        </div>
+    </div>
+
+    <script>
+        function startCelebration() {
+            // تشغيل الموسيقى
+            const music = document.getElementById('success-music');
+            music.play().catch(error => console.log("المتصفح يطلب تفاعل أولاً"));
+
+            // تحويل الشاشات
+            document.getElementById('intro-screen').style.display = 'none';
+            document.getElementById('card-screen').style.display = 'block';
+
+            // تشغيل تأثيرات النجاح
+            createCelebrationEffects();
+        }
+
+        function createCelebrationEffects() {
+            // أشكال مناسبة للنجاح: طواقي تخرج، بلونات زرقاء، نجوم، ورق زينة
+            const items = ['🎓', '🎈', '✨', '🎉', '🌟'];
+            
+            for (let i = 0; i < 35; i++) {
+                setTimeout(() => {
+                    const el = document.createElement('div');
+                    el.classList.add('celebration-item');
+                    
+                    // اختيار شكل عشوائي
+                    el.innerText = items[Math.floor(Math.random() * items.length)];
+                    
+                    // إعدادات عشوائية للحركة
+                    el.style.left = Math.random() * 100 + 'vw';
+                    el.style.fontSize = (Math.random() * 15 + 20) + 'px'; // حجم بين 20 لـ 35 بكسل
+                    el.style.animationDuration = (Math.random() * 3 + 3) + 's'; // سرعة الطيران
+                    
+                    document.body.appendChild(el);
+                    setTimeout(() => { el.remove(); }, 6000);
+                }, i * 250);
+            }
+            
+            // إنتاج مستمر للأشكال طول ما الصفحة مفتوحة
+            setInterval(() => {
+                for (let i = 0; i < 4; i++) {
+                    const el = document.createElement('div');
+                    el.classList.add('celebration-item');
+                    el.innerText = items[Math.floor(Math.random() * items.length)];
+                    el.style.left = Math.random() * 100 + 'vw';
+                    el.style.fontSize = (Math.random() * 15 + 20) + 'px';
+                    el.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                    document.body.appendChild(el);
+                    setTimeout(() => { el.remove(); }, 6000);
+                }
+            }, 3000);
+        }
+    </script>
+</body>
+  </html>
+  
